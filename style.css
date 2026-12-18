@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden
+}
+
+body {
+    background: linear-gradient(#e8112d, #7a0014);
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    text-align: center;
+    line-height: 1.9
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    display: flex;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s, visibility .8s
+}
+
+.scene.on {
+    opacity: 1;
+    visibility: visible
+}
+
+.box {
+    margin: auto;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.emoji {
+    font-size: 5rem;
+    line-height: 1.3;
+    animation: bob 3s ease-in-out infinite
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-12px)
+    }
+}
+
+h1 {
+    color: #fff;
+    font-size: 1.7rem;
+    margin: 12px 0
+}
+
+p {
+    color: #ffe29a;
+    font-size: 1.1rem;
+    margin: 0 0 28px
+}
+
+button {
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 30px;
+    cursor: pointer;
+    background: #ffe29a;
+    color: #7a0014
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px
+}
+
+[hidden] {
+    display: none !important
+}
+
+.row {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px
+}
+
+#yes {
+    transition: transform .3s
+}
+
+#no {
+    background: #fff;
+    white-space: nowrap;
+    touch-action: none;
+    transition: left .2s, top .2s
+}
+
+.card {
+    width: 100%;
+    min-height: 92px;
+    margin-bottom: 14px;
+    padding: 18px;
+    border-radius: 20px;
+    background: #fff;
+    color: #b0001e;
+    animation: in .7s both
+}
+
+.card.opened {
+    animation: flip .6s
+}
+
+@keyframes in {
+    from {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+}
+
+@keyframes flip {
+    from {
+        opacity: 0;
+        transform: rotateX(80deg)
+    }
+}
+
+.fall {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    animation: fall linear forwards
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(115vh) rotate(300deg)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .emoji {
+        animation: none
+    }
+
+    .fall {
+        display: none
+    }
+}
